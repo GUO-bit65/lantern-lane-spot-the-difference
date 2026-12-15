@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Lane — Spot the Difference</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main id="app">
+  <header id="hud">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span></div>
+      <div>
+        <h1>Lantern Lane</h1>
+        <p>spot the difference</p>
+      </div>
+    </div>
+    <nav id="level-tabs" aria-label="Levels"></nav>
+    <div class="stats">
+      <div class="stat"><label>time</label><strong id="time">2:00</strong></div>
+      <div class="stat"><label>score</label><strong id="score">0</strong></div>
+      <div class="stat left-stat"><label>still hiding</label><strong><span id="remaining">7</span> left</strong></div>
+    </div>
+    <div class="actions">
+      <button id="hint-btn" type="button">Hint <span id="hints">3</span></button>
+      <button id="zoom-btn" type="button" aria-pressed="false">Lens</button>
+      <button id="pause-btn" type="button">Pause</button>
+      <button id="sound-btn" type="button" aria-pressed="true">Sound</button>
+    </div>
+  </header>
+
+  <div id="timer-track" aria-hidden="true"><div id="timer-fill"></div></div>
+
+  <section id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="dot original-dot"></span> Original</figcaption>
+      <div class="panel" id="panel-left">
+        <canvas id="canvas-left" width="1120" height="840"></canvas>
+        <div class="markers" id="markers-left"></div>
+      </div>
+    </figure>
+    <div id="versus" aria-hidden="true">≠</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="dot changed-dot"></span> Changed</figcaption>
+      <div class="panel" id="panel-right">
+        <canvas id="canvas-right" width="1120" height="840"></canvas>
+        <div class="markers" id="markers-right"></div>
+      </div>
+    </figure>
+    <div id="lens" hidden><canvas id="lens-canvas" width="360" height="360"></canvas></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <div id="overlay">
+      <div class="card">
+        <p class="eyebrow" id="overlay-eyebrow">a tiny village, slightly wrong</p>
+        <h2 id="overlay-title">Find every change</h2>
+        <p id="overlay-text">Two pictures, a handful of quiet differences. Click either picture where something changed. Wrong guesses cost five seconds — a steady eye beats a fast finger.</p>
+        <div class="how">
+          <span><b>Click</b> mark a difference</span>
+          <span><b>H</b> hint</span>
+          <span><b>Z</b> magnifying lens</span>
+          <span><b>Arrows + Enter</b> keyboard hunt</span>
+        </div>
+        <button id="overlay-btn" type="button">Start hunting</button>
+        <p class="fine" id="overlay-fine">Three scenes · 7, 9 and 11 differences · hints are precious</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="foot">
+    <div id="progress" aria-label="Differences found"></div>
+    <p id="scene-name">Scene 1 · Lantern Lane at dusk</p>
+    <p class="keys">H hint · Z lens · P pause · R restart · M sound · 1–3 scenes</p>
+  </footer>
+</main>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
